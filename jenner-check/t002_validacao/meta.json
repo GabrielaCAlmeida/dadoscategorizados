@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_validacao",
+  "source_file": "trabalho_dados.sas",
+  "source_blob_sha": "510f3dd5ea3a556e14dc6674a043e455f6429c68",
+  "source_commit": "05859536a296d1abfcbaa4d7b57cdf0d0c0bdb23",
+  "notes": "Validation section: frequencies, univariate, SGPLOT charts, GLIMMIX decile calibration. The remaining 96 rows of the sheet are provided inline as cat.validsample."
+}

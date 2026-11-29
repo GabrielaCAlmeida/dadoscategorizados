@@ -1,0 +1,249 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Environment substitution: cat.validsample is produced in the original by
+5             the PROC SQL EXCEPT step from the full 196-row sheet. Here the rows after
+6             the first 100 are provided inline so the validation section runs as written. */
+7          libname cat ".";
+NOTE: Library CAT assigned path=..
+8          data cat.validsample;
+9            infile datalines dsd;
+10           input ID X1 X2 X3 X4 X5;
+11         datalines;
+108        ;
+109        run;
+NOTE: DATA CAT.VALIDSAMPLE
+
+NOTE: Processing inline DATALINES (96 lines)
+
+NOTE: The data set CAT.VALIDSAMPLE has 96 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+110
+111        /* ###VALIDAÇÂO#### */
+112
+113        proc freq data=cat.validsample;
+114        tables x5/nocum;
+115        LABEL x5 = 'Conta poupança';
+116        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+117
+118        proc univariate data = cat.validsample plot;
+119        var x1 x2 x3 x4 x5;
+120        LABEL x1 = 'Idade (em anos) do paciente'
+121        x2 = 'Status socioeconômico'
+122        x3 = 'Possui casa própria'
+123        x4 = 'Setor da cidade (A ou B)'
+124        x5 = 'Conta poupança';
+125        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_plots_x1.svg
+NOTE: ODS plot written: ./ods_output/univariate_plots_x2.svg
+NOTE: ODS plot written: ./ods_output/univariate_plots_x3.svg
+NOTE: ODS plot written: ./ods_output/univariate_plots_x4.svg
+NOTE: ODS plot written: ./ods_output/univariate_plots_x5.svg
+126
+127        /*## Boxplot da variável x1 = idade do paciente ##*/
+128        PROC SGPLOT  DATA = cat.validsample;
+129           VBOX x1;
+130           LABEL x1 = 'Idade (em anos) do paciente';
+131        RUN;
+NOTE: PROC SGPLOT data=CAT.VALIDSAMPLE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+132
+133        /*## Tabela de frequencias e gráfico de barras para a variável x2 = Status socioeconômico ##*/
+134
+135        proc freq data=cat.validsample;
+136        tables x2/nocum;
+137        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+138
+139        proc format;
+140        value X2f 1="Superior"
+141        2="Médio"
+142        3="Inferior";
+143        run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT X2f defined (3 ranges).
+144
+145        PROC SGPLOT  DATA = cat.validsample;
+146           Vbar x2;
+147           LABEL x2 = 'Status socioeconômico';
+148           format  x2 x2f.;
+149        RUN;
+NOTE: PROC SGPLOT data=CAT.VALIDSAMPLE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+150
+151        /*## Tabela de frequencias e gráfico de barras para a variável x3 = Possui casa própria ##*/
+152
+153        proc freq data=cat.validsample;
+154        tables x3/nocum;
+155        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+156
+157        proc format;
+158        value X3f 1=" Não ou Sim (financiada)"
+159        2="Sim (Quitada)";
+160        run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT X3f defined (2 ranges).
+161
+162        PROC SGPLOT  DATA = cat.validsample;
+163           Vbar x3;
+164           LABEL x3 = 'Status socioeconômico';
+165           format  x3 x3f.;
+166        RUN;
+NOTE: PROC SGPLOT data=CAT.VALIDSAMPLE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot2.svg
+167
+168        /*## Tabela de frequencias e gráfico de barras para a variável x4 = Setor da cidade ##*/
+169
+170        proc freq data=cat.validsample;
+171        tables x4/nocum;
+172        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+173
+174        proc format;
+175        value X4f 1 =" Setor A"
+176        0 = "Setor B";
+177        run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT X4f defined (2 ranges).
+178
+179        PROC SGPLOT  DATA = cat.validsample;
+180           Vbar x4;
+181           LABEL x4 = 'Setor da cidade';
+182           format  x4 x4f.;
+183        RUN;
+NOTE: PROC SGPLOT data=CAT.VALIDSAMPLE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot3.svg
+184
+185        /*## Tabela de frequencias e gráfico de barras para a variável resposta x5 = Conta poupança ##*/
+186
+187        proc freq data=cat.validsample;
+188        tables x5/nocum;
+189        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+190
+191        proc format;
+192        value X5f 1 =" Sim"
+193        0 = "Não";
+194        run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT X5f defined (2 ranges).
+195
+196        PROC SGPLOT  DATA = cat.validsample;
+197           Vbar x5;
+198           LABEL x5 = 'Conta poupança';
+199           format  x5 x5f.;
+200        RUN;
+NOTE: PROC SGPLOT data=CAT.VALIDSAMPLE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot4.svg
+201
+202        /* ###Regressao Logística### */
+203
+204        /* Ordenando Y por ordem "decrescente" -- sucesso=(y=1) */
+205
+206        /* Regressao Logística - Considerando todas as variáveis*/
+207
+208        proc glimmix data = cat.validsample;
+209         model x5 = x1 x2 x3 x4/link=logit dist=bin solution;
+210         store parameter_dat;
+211         output out=pre pred(noblup ilink)=p;
+212        run;
+NOTE: PROC GLIMMIX data=CAT.VALIDSAMPLE
+
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: ODS plot written: ./ods_output/glimmix_residuals_vs_predicted.svg
+NOTE: ODS plot written: ./ods_output/glimmix_residual_histogram_panel.svg
+NOTE: ODS plot written: ./ods_output/glimmix_residuals_vs_obs_order.svg
+NOTE: ODS plot written: ./ods_output/glimmix_qq_plot.svg
+NOTE: PROC GLIMMIX: item store parameter_dat written.
+213
+214        * create probability deciles, and the ranks of probability <rank_p>;
+215        proc rank data=pre out=ranky descending groups=10;
+216         var p;
+217         ranks rank_p;
+218        run;
+NOTE: PROC RANK data=WORK.PRE out=WORK.RANKY descending groups=10
+
+
+NOTE: There were 96 observations read from the data set WORK.PRE.
+NOTE: The data set WORK.RANKY has 96 observations and 8 variables.
+NOTE: PROC RANK elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+219        *output the median probability by deciles (‘rank_p’);
+220        proc sort data = ranky;
+221        by rank_p;
+222        run;
+NOTE: PROC SORT data=WORK.RANKY
+
+NOTE: There were 96 observations read from the data set WORK.RANKY.
+NOTE: The data set WORK.RANKY has 96 observations and 8 variables.
+NOTE: PROC SORT statement used.
+223
+224        proc means data=ranky median mean;
+225         var p ;
+226         by rank_p;
+227         output out=median_pr median=median_predict_p mean=mean_predict;
+228        run;
+NOTE: PROC MEANS
+NOTE: Output dataset WORK.MEDIAN_PR has 10 observations and 5 variables.
+NOTE: PROC MEANS statement used.
+229
+230        *output the observed transfusion rates by deciles, which is the number of
+231        rbc events divided by the total number of observations in each decile;
+232        proc sql;
+233         create table observe_pr as
+234         select sum(x5) as no_events, count (*) as no_obs, calculated
+235        no_events/ calculated no_obs as observe_pr, rank_p
+236         from ranky
+237         group by rank_p;
+238        quit;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.OBSERVE_PR created.
+NOTE: PROC SQL statement used.
+239        * create the merge dataset that include the median probability and observed
+240        transfusion rate in each decile;
+241        data merge1;
+242         merge observe_pr median_pr;by rank_p;
+243        run;
+NOTE: DATA WORK.MERGE1
+
+
+NOTE: There were 10 observations read from the data set WORK.OBSERVE_PR.
+NOTE: There were 10 observations read from the data set WORK.MEDIAN_PR.
+NOTE: The data set WORK.MERGE1 has 10 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+244
+245        *Plot the calibration Graph;
+246        proc sgplot data=merge1;
+247         scatter x=observe_pr y=median_predict_p;
+248         lineparm x=0 y=0 slope=1; /** plot the reference line **/
+249         xaxis grid; yaxis grid;
+250        run;
+NOTE: PROC SGPLOT data=WORK.MERGE1
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot5.svg
+251
+252
