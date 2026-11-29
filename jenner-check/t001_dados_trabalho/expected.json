@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-11-29T09:01:04.787517Z",
+  "_captured_run_id": "r_50fdbb564e7143da95e327dedf792aa5",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set CAT.DADOS has 100 observations and 6 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

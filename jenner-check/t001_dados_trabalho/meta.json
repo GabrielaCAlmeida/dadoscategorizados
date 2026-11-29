@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_dados_trabalho",
+  "source_file": "trabalho_dados.sas",
+  "source_blob_sha": "510f3dd5ea3a556e14dc6674a043e455f6429c68",
+  "source_commit": "05859536a296d1abfcbaa4d7b57cdf0d0c0bdb23",
+  "notes": "Exploratory analysis, logistic regression models and residual diagnostics on the working sample (everything before the validation section). The 196-row xlsx was replaced by its first 100 rows as inline datalines; libname points at the current directory."
+}

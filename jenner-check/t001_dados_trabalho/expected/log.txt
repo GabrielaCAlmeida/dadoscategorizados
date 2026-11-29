@@ -1,0 +1,328 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Environment substitution: the original reads the xlsx with PROC IMPORT
+5             from the author's SAS OnDemand home directory. Here the first 100 rows of
+6             the same six-column sheet are provided inline. */
+7          libname cat ".";
+NOTE: Library CAT assigned path=..
+8          data cat.dados;
+9            infile datalines dsd;
+10           input ID X1 X2 X3 X4 X5;
+11         datalines;
+112        ;
+113        run;
+NOTE: DATA CAT.DADOS
+
+NOTE: Processing inline DATALINES (100 lines)
+
+NOTE: The data set CAT.DADOS has 100 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+114
+115        proc print data= cat.dados;
+116        run;
+NOTE: PROC PRINT data=CAT.DADOS
+
+NOTE: PROC PRINT completed: 100 observations printed, 6 variables
+117
+118        /* Separando a amostra em duas amostras - uma de trabalho e outra de validação*/
+119
+120        proc surveyselect data= cat.dados
+121            out=cat.worksample
+122            seed=1234
+123            sampsize=100;
+124        run;
+NOTE: PROC SURVEYSELECT data=CAT.DADOS
+
+125
+126        proc sql;
+127           create table cat.validsample as
+128           select * from cat.dados
+129           except
+130           select * from cat.worksample;
+131        run;
+NOTE: PROC SQL 
+
+NOTE: Table CAT.VALIDSAMPLE created.
+NOTE: PROC SQL statement used.
+132
+133        proc print data= cat.worksample;
+134        run;
+NOTE: PROC PRINT data=CAT.WORKSAMPLE
+
+NOTE: PROC PRINT completed: 100 observations printed, 6 variables
+135
+136        proc contents data= cat.worksample;
+137        run;
+NOTE: PROC CONTENTS data=CAT.WORKSAMPLE
+
+138
+139        /*### primeira hipótese de trabalho ###*/
+140        /*## Análise exploratória ##*/
+141
+142        proc freq data=cat.worksample;
+143        tables x5/nocum;
+144        LABEL x5 = 'Conta poupança';
+145        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+146
+147
+148        /*## Análise exploratória para todas as variáveis ##*/
+149
+150        proc univariate data = cat.worksample plot;
+151        var x1 x2 x3 x4 x5;
+152        LABEL x1 = 'Idade (em anos) do paciente'
+153        x2 = 'Status socioeconômico'
+154        x3 = 'Possui casa própria'
+155        x4 = 'Setor da cidade (A ou B)'
+156        x5 = 'Conta poupança';
+157        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_plots_x1.svg
+NOTE: ODS plot written: ./ods_output/univariate_plots_x2.svg
+NOTE: ODS plot written: ./ods_output/univariate_plots_x3.svg
+NOTE: ODS plot written: ./ods_output/univariate_plots_x4.svg
+NOTE: ODS plot written: ./ods_output/univariate_plots_x5.svg
+158
+159        /*## Boxplot da variável x1 = idade do paciente ##*/
+160        PROC SGPLOT  DATA = cat.worksample;
+161           VBOX x1;
+162           LABEL x1 = 'Idade (em anos) do paciente';
+163        RUN;
+NOTE: PROC SGPLOT data=CAT.WORKSAMPLE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+164
+165        /*## Tabela de frequencias e gráfico de barras para a variável x2 = Status socioeconômico ##*/
+166
+167        proc freq data=cat.worksample;
+168        tables x2/nocum;
+169        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+170
+171        proc format;
+172        value X2f 1="Superior"
+173        2="Médio"
+174        3="Inferior";
+175        run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT X2f defined (3 ranges).
+176
+177        PROC SGPLOT  DATA = cat.worksample;
+178           Vbar x2;
+179           LABEL x2 = 'Status socioeconômico';
+180           format  x2 x2f.;
+181        RUN;
+NOTE: PROC SGPLOT data=CAT.WORKSAMPLE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+182
+183        /*## Tabela de frequencias e gráfico de barras para a variável x3 = Possui casa própria ##*/
+184
+185        proc freq data=cat.worksample;
+186        tables x3/nocum;
+187        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+188
+189        proc format;
+190        value X3f 1=" Não ou Sim (financiada)"
+191        2="Sim (Quitada)";
+192        run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT X3f defined (2 ranges).
+193
+194        PROC SGPLOT  DATA = cat.worksample;
+195           Vbar x3;
+196           LABEL x3 = 'Status socioeconômico';
+197           format  x3 x3f.;
+198        RUN;
+NOTE: PROC SGPLOT data=CAT.WORKSAMPLE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot2.svg
+199
+200        /*## Tabela de frequencias e gráfico de barras para a variável x4 = Setor da cidade ##*/
+201
+202        proc freq data=cat.worksample;
+203        tables x4/nocum;
+204        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+205
+206        proc format;
+207        value X4f 1 =" Setor A"
+208        0 = "Setor B";
+209        run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT X4f defined (2 ranges).
+210
+211        PROC SGPLOT  DATA = cat.worksample;
+212           Vbar x4;
+213           LABEL x4 = 'Setor da cidade';
+214           format  x4 x4f.;
+215        RUN;
+NOTE: PROC SGPLOT data=CAT.WORKSAMPLE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot3.svg
+216
+217        /*## Tabela de frequencias e gráfico de barras para a variável resposta x5 = Conta poupança ##*/
+218
+219        proc freq data=cat.worksample;
+220        tables x5/nocum;
+221        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+222
+223        proc format;
+224        value X5f 1 =" Sim"
+225        0 = "Não";
+226        run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT X5f defined (2 ranges).
+227
+228        PROC SGPLOT  DATA = cat.worksample;
+229           Vbar x5;
+230           LABEL x5 = 'Conta poupança';
+231           format  x5 x5f.;
+232        RUN;
+NOTE: PROC SGPLOT data=CAT.WORKSAMPLE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot4.svg
+233
+234        /* ###Regressao Logística### */
+235
+236        /* Ordenando Y por ordem "decrescente" -- sucesso=(y=1) */
+237
+238        /* Regressao Logística - Considerando todas as variáveis*/
+239        proc logistic data=cat.worksample descending;
+240         model x5 = x1 x2 x3 x4;
+241        run;
+NOTE: PROC LOGISTIC data=CAT.WORKSAMPLE
+
+242
+243        * Testando interação;
+244        proc logistic data=cat.worksample descending;
+245         model x5 = x1 | x2 | x3 | x4/lackfit;
+246        run;
+NOTE: PROC LOGISTIC data=CAT.WORKSAMPLE
+
+247
+248        proc logistic data=cat.worksample descending;
+249         model x5 = x1 x2 x3 x4/lackfit;
+250        run;
+NOTE: PROC LOGISTIC data=CAT.WORKSAMPLE
+
+251
+252        /* Resíduos - modelo saturado*/
+253        ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+254        title 'Conta poupança';
+255        proc logistic data=cat.worksample;
+256        model x5 = x1 x2 x3 x4/influence;
+257        run;
+NOTE: PROC LOGISTIC data=CAT.WORKSAMPLE
+
+NOTE: ODS plot written: ./ods_output/logistic_influenceplots.svg
+NOTE: ODS plot written: ./ods_output/logistic_influenceplots1.svg
+NOTE: ODS plot written: ./ods_output/logistic_dfbetasplot.svg
+NOTE: PROC LOGISTIC ODS Graphics generated.
+258
+259
+260        /* Regressao Logística - Considerando variáveis significativas*/
+261        proc logistic data=cat.worksample descending;
+262         model x5 = x1 x2;
+263        run;
+NOTE: PROC LOGISTIC data=CAT.WORKSAMPLE
+
+264
+265        /* de Adequabilidade de Ajustamento */
+266        proc logistic data=cat.worksample descending;
+267         model x5 = x1 x2/lackfit;
+268        run;
+NOTE: PROC LOGISTIC data=CAT.WORKSAMPLE
+
+269
+270        * Testando interação - Considerando variáveis significativas*;
+271        proc logistic data=cat.worksample descending;
+272         model x5 = x1 | x2 /lackfit;
+273        run;
+NOTE: PROC LOGISTIC data=CAT.WORKSAMPLE
+
+274
+275        /* Resíduos - modelo com variáveis significativas*/
+276        ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+277        title 'Conta poupança';
+278        proc logistic data=cat.worksample;
+279        model x5 = x1 x2/influence;
+280        run;
+NOTE: PROC LOGISTIC data=CAT.WORKSAMPLE
+
+NOTE: ODS plot written: ./ods_output/logistic_influenceplots2.svg
+NOTE: ODS plot written: ./ods_output/logistic_influenceplots3.svg
+NOTE: ODS plot written: ./ods_output/logistic_dfbetasplot1.svg
+NOTE: PROC LOGISTIC ODS Graphics generated.
+281
+282        /* Regressao Logística - Considerando X2 como dumie*/
+283        proc logistic data=cat.worksample descending;
+284        class x2 /ref=first param=ref;
+285         model x5 = x1 x2;
+286        run;
+NOTE: PROC LOGISTIC data=CAT.WORKSAMPLE
+
+287
+288        /* Adequabilidade de Ajustamento */
+289        proc logistic data=cat.worksample descending;
+290        class x2 /ref=first param=ref;
+291         model x5 = x1 x2/lackfit;
+292        run;
+NOTE: PROC LOGISTIC data=CAT.WORKSAMPLE
+
+293
+294        * Testando interação - Considerando variáveis significativas dumie*;
+295        proc logistic data=cat.worksample descending;
+296        class x2 /ref=first param=ref;
+297         model x5 = x1 | x2/lackfit;
+298        run;
+NOTE: PROC LOGISTIC data=CAT.WORKSAMPLE
+
+299
+300        ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+301        proc logistic data=cat.worksample descending  plots(only)=oddsratio(range=clip);
+302        class x2 /ref=first param=reference;
+303         model x5 = x1 x2;
+304         oddsratio x2;
+305         effectplot ;
+306           title 'Conta poupança';
+307        run;
+NOTE: PROC LOGISTIC data=CAT.WORKSAMPLE
+
+NOTE: ODS plot written: ./ods_output/logistic_orplot.svg
+NOTE: ODS plot written: ./ods_output/logistic_slicefitplot.svg
+NOTE: PROC LOGISTIC ODS Graphics generated.
+308
+309        /*Análise de resíduos - modelo com Dumie*/
+310        ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+311        title 'Conta poupança';
+312        proc logistic data=cat.worksample;
+313           class x2 /ref=first param=reference;
+314         model x5 = x1 x2/influence;
+315        run;
+NOTE: PROC LOGISTIC data=CAT.WORKSAMPLE
+
+NOTE: ODS plot written: ./ods_output/logistic_influenceplots4.svg
+NOTE: ODS plot written: ./ods_output/logistic_influenceplots5.svg
+NOTE: ODS plot written: ./ods_output/logistic_dfbetasplot2.svg
+NOTE: PROC LOGISTIC ODS Graphics generated.
+316

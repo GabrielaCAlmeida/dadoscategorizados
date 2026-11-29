@@ -1,0 +1,527 @@
+                                                   The Jenner System               09:00 Sunday, November 29, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                    Conta poupança
+
+                                              X5    Frequency    Percent
+                                              ---------------------------
+                                              0            44     45.83
+                                              1            52     54.17
+                                                   The Jenner System               09:00 Sunday, November 29, 2026     2
+
+                                                The UNIVARIATE Procedure
+                                      Variable:  X1  (Idade (em anos) do paciente)
+
+                                                        Moments
+
+                            N                          96    Sum Weights                 96
+                            Mean                     25.5    Sum Observations          2448
+                            Std Deviation      19.3085746    Variance            372.821053
+                            Skewness           1.03501253    Kurtosis            0.69819279
+                            Uncorrected SS          97842    Corrected SS             35418
+                            Coeff Variation    75.7199003    Std Error Mean      1.97067314
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     25.50000     Std Deviation           19.30857
+                                 Median   22.50000     Variance               372.82105
+                                 Mode     15.00000     Range                   84.00000
+                                                       Interquartile Range     23.50000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  12.93974    Pr > |t|    <.0001
+                                    Sign           M        48    Pr >= |M|   <.0001
+                                    Signed Rank    S      2328    Pr >= |S|   <.0001
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max        85.0
+                                                99%             85.0
+                                                95%             69.0
+                                                90%             53.0
+                                                75% Q3          34.5
+                                                50% Median      22.5
+                                                25% Q1          11.0
+                                                10%              5.0
+                                                5%               2.0
+                                                1%               1.0
+                                                0% Min           1.0
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                                1        84        69        63
+                                                1        11        70        28
+                                                2        47        73        70
+                                                2        37        79        57
+                                                2        19        85        95
+
+
+                                                The UNIVARIATE Procedure
+                                         Variable:  X2  (Status socioeconômico)
+
+                                                        Moments
+
+                            N                          96    Sum Weights                 96
+                            Mean                  1.96875    Sum Observations           189
+                            Std Deviation      0.86393378    Variance            0.74638158
+                            Skewness           0.06085801    Kurtosis            -1.6672551
+                            Uncorrected SS            443    Corrected SS          70.90625
+                            Coeff Variation    43.8823508    Std Error Mean      0.08817487
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     1.968750     Std Deviation            0.86393
+                                 Median   2.000000     Variance                 0.74638
+                                 Mode     1.000000     Range                    2.00000
+                                                       Interquartile Range      2.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  22.32779    Pr > |t|    <.0001
+                                    Sign           M        48    Pr >= |M|   <.0001
+                                    Signed Rank    S      2328    Pr >= |S|   <.0001
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max           3
+                                                99%                3
+                                                95%                3
+                                                90%                3
+                                                75% Q3             3
+                                                50% Median         2
+                                                25% Q1             1
+                                                10%                1
+                                                5%                 1
+                                                1%                 1
+                                                0% Min             1
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                                1        83         3        90
+                                                1        72         3        91
+                                                1        71         3        93
+                                                1        70         3        94
+                                                1        69         3        95
+
+
+                                                The UNIVARIATE Procedure
+                                          Variable:  X3  (Possui casa própria)
+
+                                                        Moments
+
+                            N                          96    Sum Weights                 96
+                            Mean               1.41666667    Sum Observations           136
+                            Std Deviation      0.49559463    Variance            0.24561404
+                            Skewness            0.3434516    Kurtosis            -1.9225414
+                            Uncorrected SS            216    Corrected SS        23.3333333
+                            Coeff Variation    34.9831502    Std Error Mean      0.05058141
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     1.416667     Std Deviation            0.49559
+                                 Median   1.000000     Variance                 0.24561
+                                 Mode     1.000000     Range                    1.00000
+                                                       Interquartile Range      1.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  28.00765    Pr > |t|    <.0001
+                                    Sign           M        48    Pr >= |M|   <.0001
+                                    Signed Rank    S      2328    Pr >= |S|   <.0001
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max           2
+                                                99%                2
+                                                95%                2
+                                                90%                2
+                                                75% Q3             2
+                                                50% Median         1
+                                                25% Q1             1
+                                                10%                1
+                                                5%                 1
+                                                1%                 1
+                                                0% Min             1
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                                1        96         2        55
+                                                1        95         2        56
+                                                1        94         2        57
+                                                1        93         2        58
+                                                1        92         2        59
+
+
+                                                The UNIVARIATE Procedure
+                                       Variable:  X4  (Setor da cidade (A ou B))
+
+                                                        Moments
+
+                            N                          96    Sum Weights                 96
+                            Mean               0.27083333    Sum Observations            26
+                            Std Deviation      0.44672296    Variance             0.1995614
+                            Skewness           1.04781967    Kurtosis            -0.9217193
+                            Uncorrected SS             26    Corrected SS        18.9583333
+                            Coeff Variation    164.943862    Std Error Mean      0.04559347
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     0.270833     Std Deviation            0.44672
+                                 Median   0.000000     Variance                 0.19956
+                                 Mode     0.000000     Range                    1.00000
+                                                       Interquartile Range      1.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  5.940178    Pr > |t|    <.0001
+                                    Sign           M        13    Pr >= |M|   <.0001
+                                    Signed Rank    S     175.5    Pr >= |S|   <.0001
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max           1
+                                                99%                1
+                                                95%                1
+                                                90%                1
+                                                75% Q3             1
+                                                50% Median         0
+                                                25% Q1             0
+                                                10%                0
+                                                5%                 0
+                                                1%                 0
+                                                0% Min             0
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                                0        96         1        68
+                                                0        95         1        72
+                                                0        94         1        75
+                                                0        93         1        76
+                                                0        92         1        81
+
+
+                                                The UNIVARIATE Procedure
+                                            Variable:  X5  (Conta poupança)
+
+                                                        Moments
+
+                            N                          96    Sum Weights                 96
+                            Mean               0.54166667    Sum Observations            52
+                            Std Deviation      0.50087642    Variance            0.25087719
+                            Skewness           -0.1699149    Kurtosis            -2.0135253
+                            Uncorrected SS             52    Corrected SS        23.8333333
+                            Coeff Variation    92.4694938    Std Error Mean      0.05112049
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     0.541667     Std Deviation            0.50088
+                                 Median   1.000000     Variance                 0.25088
+                                 Mode     1.000000     Range                    1.00000
+                                                       Interquartile Range      1.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  10.59588    Pr > |t|    <.0001
+                                    Sign           M        26    Pr >= |M|   <.0001
+                                    Signed Rank    S       689    Pr >= |S|   <.0001
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max           1
+                                                99%                1
+                                                95%                1
+                                                90%                1
+                                                75% Q3             1
+                                                50% Median         1
+                                                25% Q1             0
+                                                10%                0
+                                                5%                 0
+                                                1%                 0
+                                                0% Min             0
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                                0        96         1        82
+                                                0        94         1        83
+                                                0        91         1        92
+                                                0        90         1        93
+                                                0        89         1        95
+
+                                                   The Jenner System               09:00 Sunday, November 29, 2026     3
+
+                                                   The FREQ Procedure
+
+                                              X2    Frequency    Percent
+                                              ---------------------------
+                                              1            37     38.54
+                                              2            25     26.04
+                                              3            34     35.42
+                                                   The Jenner System               09:00 Sunday, November 29, 2026     4
+
+                                                   The FREQ Procedure
+
+                                              X3    Frequency    Percent
+                                              ---------------------------
+                                              1            56     58.33
+                                              2            40     41.67
+                                                   The Jenner System               09:00 Sunday, November 29, 2026     5
+
+                                                   The FREQ Procedure
+
+                                              X4    Frequency    Percent
+                                              ---------------------------
+                                              0            70     72.92
+                                              1            26     27.08
+                                                   The Jenner System               09:00 Sunday, November 29, 2026     6
+
+                                                   The FREQ Procedure
+
+                                              X5    Frequency    Percent
+                                              ---------------------------
+                                              0            44     45.83
+                                              1            52     54.17
+                                                   The Jenner System               09:00 Sunday, November 29, 2026     7
+
+                                                 The GLIMMIX Procedure
+                                                   Model Information              
+
+                                     Data Set                   CAT.VALIDSAMPLE   
+                                     Response Variable          X5                
+                                     Response Distribution      Binomial          
+                                     Link Function              Logit             
+                                     Variance Function          Default           
+                                     Variance Matrix            Diagonal          
+                                     Estimation Technique       Maximum Likelihood
+                                     Degrees of Freedom Method  Residual          
+
+                                         Number of Observations Read        96
+                                         Number of Observations Used        96
+
+                                                    Response Profile            
+
+                                        Ordered Value  X5        Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  0                      44
+                                                    2  1                      52
+
+                             The GLIMMIX procedure is modeling the probability that X5='0'.
+
+                                                       Dimensions           
+
+                                            Columns in X                   5
+                                            Columns in Z                   0
+                                            Subjects (Blocks in V)         1
+                                            Max Obs per Subject           96
+
+                                                Optimization Information         
+
+                                       Optimization Technique      Newton-Raphson
+                                       Parameters in Optimization               5
+                                       Lower Boundaries                         0
+                                       Upper Boundaries                         0
+                                       Fixed Effects                 Not Profiled
+
+                                                   Iteration History                          
+
+                                                               Objective                   Max
+                          Iteration  Restarts  Evaluations      Function      Change  Gradient
+                          ---------  --------  -----------  ------------  ----------  --------
+                                  0         0            2  55.358819164           .  174.1304
+                                  1         0            1  50.836091408  4.52272776   40.4442
+                                  2         0            1   50.57065198  0.26543943  3.410721
+                                  3         0            1   50.56863754  0.00201444  0.029123
+                                  4         0            1  50.568637393  0.00000015         0
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                     Fit Statistics          
+
+                                           -2 Log Likelihood           101.14
+                                           AIC  (smaller is better)    111.14
+                                           AICC (smaller is better)    111.80
+                                           BIC  (smaller is better)    123.96
+                                           CAIC (smaller is better)    128.96
+                                           HQIC (smaller is better)    116.32
+                                           Pearson Chi-Square           95.50
+                                           Pearson Chi-Square / DF       1.05
+
+                                                  Parameter Estimates                       
+
+                           Effect     Estimate  Standard Error        DF   t Value  Pr > |t|
+                           ---------  --------  --------------  --------  --------  --------
+                           Intercept  -0.03187          1.0036        91     -0.03    0.9747
+                           X1         -0.04148         0.01452        91     -2.86    0.0053
+                           X2           1.0764          0.3015        91      3.57    0.0006
+                           X3          -1.0433          0.5174        91     -2.02    0.0467
+                           X4           0.7246          0.5942        91      1.22    0.2258
+
+                                            Type III Tests of Fixed Effects         
+
+                                    Effect      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    X1               1        91      8.17    0.0053
+                                    X2               1        91     12.75    0.0006
+                                    X3               1        91      4.07    0.0467
+                                    X4               1        91      1.49    0.2258
+
+                                                   The Jenner System               09:00 Sunday, November 29, 2026     8
+
+------------------------------------------------------- RANK_P=0 -------------------------------------------------------
+
+                                                  The MEANS Procedure
+
+                                                 Analysis Variable : p
+
+                                                    Median            Mean
+                                              ----------------------------
+                                                 0.8815939       0.8819825
+                                              ----------------------------
+
+
+------------------------------------------------------- RANK_P=1 -------------------------------------------------------
+
+                                                 Analysis Variable : p
+
+                                                    Median            Mean
+                                              ----------------------------
+                                                 0.8206558       0.8122926
+                                              ----------------------------
+
+
+------------------------------------------------------- RANK_P=2 -------------------------------------------------------
+
+                                                 Analysis Variable : p
+
+                                                    Median            Mean
+                                              ----------------------------
+                                                 0.6961003       0.6959706
+                                              ----------------------------
+
+
+------------------------------------------------------- RANK_P=3 -------------------------------------------------------
+
+                                                 Analysis Variable : p
+
+                                                    Median            Mean
+                                              ----------------------------
+                                                 0.6124835       0.6117997
+                                              ----------------------------
+
+
+------------------------------------------------------- RANK_P=4 -------------------------------------------------------
+
+                                                 Analysis Variable : p
+
+                                                    Median            Mean
+                                              ----------------------------
+                                                 0.4891377       0.4949473
+                                              ----------------------------
+
+
+------------------------------------------------------- RANK_P=5 -------------------------------------------------------
+
+                                                 Analysis Variable : p
+
+                                                    Median            Mean
+                                              ----------------------------
+                                                 0.3674845       0.3842601
+                                              ----------------------------
+
+
+------------------------------------------------------- RANK_P=6 -------------------------------------------------------
+
+                                                 Analysis Variable : p
+
+                                                    Median            Mean
+                                              ----------------------------
+                                                 0.2952731       0.2904250
+                                              ----------------------------
+
+
+------------------------------------------------------- RANK_P=7 -------------------------------------------------------
+
+                                                 Analysis Variable : p
+
+                                                    Median            Mean
+                                              ----------------------------
+                                                 0.2085796       0.2114687
+                                              ----------------------------
+
+
+------------------------------------------------------- RANK_P=8 -------------------------------------------------------
+
+                                                 Analysis Variable : p
+
+                                                    Median            Mean
+                                              ----------------------------
+                                                 0.1394787       0.1405709
+                                              ----------------------------
+
+
+------------------------------------------------------- RANK_P=9 -------------------------------------------------------
+
+                                                 Analysis Variable : p
+
+                                                    Median            Mean
+                                              ----------------------------
+                                                 0.0855250       0.0701338
+                                              ----------------------------
+
